@@ -1,0 +1,74 @@
+<form [formGroup]="form" class="employee-form">
+  <h2>Employee Form</h2>
+
+  <div class="form-group">
+    <label>Name:</label>
+    <input type="text" formControlName="name" placeholder="Enter name" />
+
+    @if (form.controls.name.touched && form.controls.name.invalid) {
+      <small class="error">Please enter your name</small>
+    }
+  </div>
+
+  <div class="form-group">
+    <label>Phone No:</label>
+    <input type="number" formControlName="phone" placeholder="Enter phone number" />
+
+    @if (form.controls.phone.touched && form.controls.phone.invalid) {
+      <small class="error">Please enter phone number</small>
+    }
+  </div>
+
+  <div class="form-group">
+    <label>Email:</label>
+    <input type="email" formControlName="email" placeholder="Enter email" />
+
+    @if (form.controls.email.touched && form.controls.email.invalid) {
+      <small class="error">Please enter valid email</small>
+    }
+  </div>
+
+  <div class="form-group gender">
+    <label>Gender:</label>
+    <div class="radio-group">
+      <label>
+        <input type="radio" formControlName="gender" value="male" /> Male
+      </label>
+      <label>
+        <input type="radio" formControlName="gender" value="female" /> Female
+      </label>
+    </div>
+
+    @if (form.controls.gender.touched && form.controls.gender.invalid) {
+      <small class="error">Please select gender</small>
+    }
+  </div>
+
+  <div class="form-group">
+    <label>City:</label>
+    <select formControlName="city">
+      <option value="">Select city</option>
+      <option>Ahmedabad</option>
+      <option>Surat</option>
+      <option>Vadodara</option>
+      <option>Rajkot</option>
+    </select>
+
+    @if (form.controls.city.touched && form.controls.city.invalid) {
+      <small class="error">Please select city</small>
+    }
+  </div>
+
+  <div class="form-group">
+    <label>Salary:</label>
+    <input type="number" formControlName="salary" placeholder="Enter salary" />
+
+    @if (form.controls.salary.touched && form.controls.salary.invalid) {
+      <small class="error">Please enter salary</small>
+    }
+  </div>
+
+  <button type="button" (click)="onSubmit()" [disabled]="form.invalid">
+    Submit
+  </button>
+</form>
